@@ -6,7 +6,7 @@ then approve and save an itemized planning cart.
 
 Repository: https://github.com/namank70/RoomPilot
 
-Concierge handle: **@skeleton-chat-ag-199** in ASI:One.
+Concierge handle: **@roompilot** in ASI:One.
 Concierge address: `agent1qv9sfr6smrt2ptrchx726r480cw852y8kqkkrxk3v88mhhw50cktgwlgtvr`.
 Request the private demo access code from the project team.
 
@@ -82,11 +82,12 @@ Confirm stock, current prices, dimensions, clearances, electrical connections,
 and plumbing with the retailer or installer. Tax, delivery, installation, and
 removal are excluded from the subtotal. Photo analysis cannot certify fit.
 
-The live greeting/form and agent registration have been observed. The team has
-reported active hosted agents. The latest Claude-only photo relay, real search,
-product gallery, and saved cart still need a complete live test. Offline tests
-verify logic and routing, not provider access or hosted rendering. See
-[REQUIREMENTS_AUDIT.md](REQUIREMENTS_AUDIT.md) and [DEMO_SCRIPT.md](DEMO_SCRIPT.md).
+The developer confirmed the updated ASI:One workflow reached a saved cart.
+The last full offline run passed 79 tests; the live greeting and registration
+were previously observed. Use the recording and shared chat for reviewable live
+evidence. Final video/link checks and submission confirmation remain pending.
+See [PROJECT_WRITEUP.md](PROJECT_WRITEUP.md), [REQUIREMENTS_AUDIT.md](REQUIREMENTS_AUDIT.md),
+and [DEMO_SCRIPT.md](DEMO_SCRIPT.md).
 
 ![tag:innovationlab](https://img.shields.io/badge/innovationlab-3D8BD3)
 ![tag:hackathon](https://img.shields.io/badge/hackathon-5F43F1)

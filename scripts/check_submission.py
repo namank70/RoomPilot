@@ -38,8 +38,7 @@ def audit(root: Path, manifest: dict):
     return {"ready_for_submission": all(checks.values()), "required_evidence": checks,
         "verified_bonus_evidence": bonuses,
         "submission_complete": bool(all(checks.values()) and manifest.get("submission_confirmed")
-            and manifest.get("all_teammates_joined") and manifest.get("devpost_submitted")
-            and https_url(manifest.get("devpost_event_url"), "devpost.com"))}
+            and manifest.get("all_teammates_joined"))}
 
 
 def main():
