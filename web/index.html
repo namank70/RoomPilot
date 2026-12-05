@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RoomPilot — Your kitchen, reimagined</title>
+  <meta name="description" content="Find kitchen appliances that fit your style and budget, review retailer product photos, and save a planning cart.">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/" aria-label="RoomPilot home"><span class="brand-icon">r<span>p</span></span>RoomPilot<span class="brand-tag">THE KITCHEN STUDIO</span></a><div class="top-actions"><span class="service-pill"><i></i>Your design team</span><button class="icon-button" id="settings-toggle" aria-label="Open demo settings">⚙</button></div></header>
+<main>
+  <section class="intro"><div><p class="eyebrow">A LITTLE CHANGE. A WHOLE NEW FEEL.</p><h1>Same kitchen.<br><span>New possibilities.</span></h1><p class="intro-copy">Find appliances you love. Review real product photos.<br>Make the next step with confidence.</p></div><div class="intro-aside"><span class="tiny-label">YOUR SPACE, THOUGHTFULLY UPDATED</span><div class="mini-swatches"><i></i><i></i><i></i><i></i></div><p>A room photo, your taste,<br>and a team to bring it together.</p></div></section>
+  <div class="steps" aria-label="Design progress"><span class="step active" data-step="1"><b>01</b>Your space</span><span class="step" data-step="2"><b>02</b>Find your pieces</span><span class="step" data-step="3"><b>03</b>Review the products</span><span class="step" data-step="4"><b>04</b>Your cart</span></div>
+  <aside id="settings" class="settings" hidden><h2>Demo settings</h2><label>Demo access code<input type="password" id="access-code" autocomplete="off" placeholder="From your local .env file"></label><p id="service-status">Checking services…</p><p class="subtle">API keys stay in the local configuration. This screen tests the same workflow that the hosted agents expose inside ASI:One.</p></aside>
+  <div id="toast" class="toast" role="alert" hidden></div>
+  <div class="studio-grid">
+    <section class="brief-panel" aria-label="Kitchen design request">
+      <div class="section-heading"><span class="eyebrow">LET’S START WITH YOU</span><h2>Your kitchen brief</h2></div>
+      <form id="brief-form">
+        <label class="field-title" for="photo">01 <span>Bring your space</span></label>
+        <label class="upload-zone" id="drop-zone" for="photo"><input type="file" id="photo" accept="image/jpeg,image/png,image/webp"><div id="upload-prompt"><span class="upload-symbol">↗</span><strong>Drop a kitchen photo here</strong><span>or click to choose · JPG, PNG, WebP</span></div><img id="upload-thumb" alt="Your uploaded kitchen" hidden><span class="change-photo" id="change-photo" hidden>Choose another photo ↗</span></label>
+        <p class="field-note">A clear, wide view helps us preserve the room you already love.</p>
+        <label class="field-title">02 <span>Choose your direction</span></label>
+        <div class="style-grid" id="style-grid">
+          <button type="button" class="style-option selected" data-style="Warm minimal" aria-pressed="true"><span class="palette warm"><i></i><i></i><i></i></span><strong>Warm minimal</strong><small>Soft, natural, considered</small></button>
+          <button type="button" class="style-option" data-style="Matte black" aria-pressed="false"><span class="palette black"><i></i><i></i><i></i></span><strong>Matte black</strong><small>Bold with a quiet edge</small></button>
+          <button type="button" class="style-option" data-style="Stainless modern" aria-pressed="false"><span class="palette steel"><i></i><i></i><i></i></span><strong>Stainless modern</strong><small>Clean lines, lasting appeal</small></button>
+          <button type="button" class="style-option" data-style="Coastal" aria-pressed="false"><span class="palette coastal"><i></i><i></i><i></i></span><strong>Coastal</strong><small>Light, airy, easygoing</small></button>
+        </div>
+        <label class="field-title" for="budget">03 <span>Make it yours</span></label>
+        <div class="budget-field"><label for="budget">Appliance budget</label><span><b>$</b><input id="budget" type="number" min="100" max="100000" step="50" value="3000" required></span></div>
+        <div class="categories"><label><input type="checkbox" name="category" value="oven" checked> Oven / range</label><label><input type="checkbox" name="category" value="microwave" checked> Microwave</label><label><input type="checkbox" name="category" value="sink" checked> Sink</label></div>
+        <label class="notes-label" for="notes">Anything we should keep in mind?</label><textarea id="notes" rows="2" maxlength="1200" placeholder="Keep my cabinets. I like brass accents…"></textarea>
+        <button class="primary full" id="find-button" type="submit">Find my kitchen upgrades <span>↗</span></button>
+        <p class="quiet-note">You’ll review your products before generating a preview.</p>
+      </form>
+    </section>
+    <section class="canvas-panel" aria-label="Design preview and product selections">
+      <div class="canvas-heading"><div><span class="eyebrow">THE BIG PICTURE</span><h2 id="canvas-title">A fresh perspective.</h2></div><span class="soft-tag" id="design-tag">Your space comes first</span></div>
+      <div class="room-canvas" id="room-canvas">
+        <div class="empty-room" id="empty-room"><div class="room-mark"><span></span><span></span><span></span><span></span></div><h3>Room for something new.</h3><p>Your kitchen photo and sourced products<br>will meet right here.</p><span class="canvas-footnote">YOUR LAYOUT. YOUR STYLE. YOUR NEXT CHAPTER.</span></div>
+        <div class="comparison" id="comparison" hidden><img class="room-image" id="after-image" alt="AI concept preview of your kitchen"><div class="before-layer" id="before-layer"><img class="room-image" id="before-image" alt="Your original kitchen photo"></div><div class="comparison-line" id="comparison-line" hidden><span>↔</span></div><input id="compare-slider" type="range" min="0" max="100" value="50" aria-label="Compare original and redesigned kitchen" hidden><span class="photo-label original-label">YOUR KITCHEN</span><span class="photo-label concept-label" id="concept-label" hidden>DESIGN CONCEPT</span></div>
+        <div class="working-overlay" id="working-overlay" hidden><div class="orbit"><i></i></div><strong id="working-title">Getting to know your space…</strong><span id="working-subtitle">Your design team is on it.</span></div>
+      </div>
+      <div class="preview-caption"><span class="small-star">✦</span><p id="preview-caption">Thoughtfully chosen products. Retailer photos and source links.</p></div>
+      <div class="team-panel" id="team-panel"><div class="team-title"><strong>Eight agents. One considered design.</strong><span id="team-progress">Ready when you are</span></div><div class="team-dots" id="team-dots"></div><p id="latest-event">A design concierge brings the right specialists together at each step.</p></div>
+      <div id="error-panel" class="error-panel" hidden><strong>Your progress is saved.</strong><p id="error-message"></p><button class="secondary" id="retry-button">Retry this step</button></div>
+      <section id="products-section" hidden><div class="products-heading"><div><span class="eyebrow">THE DETAILS MAKE THE DIFFERENCE</span><h2>Your considered collection</h2></div><span class="product-count" id="product-count"></span></div><p class="subtle" id="style-rationale"></p><div id="product-grid" class="product-grid"></div></section>
+      <section class="quote-panel" id="quote-panel" hidden><div class="quote-top"><div><span class="eyebrow">YOUR SELECTED PIECES</span><h3>A clear next step.</h3></div><div class="quote-total"><strong id="quote-total">$0</strong><span>appliance subtotal</span></div></div><div class="budget-track"><div id="budget-fill"></div></div><p class="budget-summary" id="budget-summary"></p><details><summary>Price & installation notes</summary><ul id="review-warnings"></ul></details><button id="preview-button" class="primary full">Review retailer product photos <span>↗</span></button><button id="cart-button" class="primary full" hidden>Save these appliances to my cart <span>↗</span></button><div id="cart-result" class="checkout-result" hidden><span class="soft-tag">YOUR SAVED CART</span><p id="cart-status"></p><p>Selected products and source links are saved. No payment or retailer order.</p></div></section>
+    </section>
+  </div>
+  <footer><span>RoomPilot <i>—</i> A little imagination. A considered upgrade.</span><span>Product photos · Retailer-sourced products · Saved appliance cart</span></footer>
+</main>
+<script src="/static/app.js" defer></script>
+</body>
+</html>

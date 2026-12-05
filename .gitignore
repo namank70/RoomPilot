@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+var/
+dist/
+*.log
+*.db
+tmp/
+.secrets*
+.avctl/
+private_keys.json
+*_storage.json
+submission.json

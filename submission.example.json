@@ -1,0 +1,27 @@
+{
+  "project_name": "RoomPilot",
+  "track": "Best Use of Fetch.ai",
+  "concierge_address": "",
+  "agent_profile_urls": [],
+  "repository_url": "",
+  "asi_shared_chat_urls": [],
+  "demo_video_url": "",
+  "writeup_url": "",
+  "team_size": null,
+  "submission_confirmed": false,
+  "all_teammates_joined": false,
+  "devpost_event_url": "",
+  "devpost_submitted": false,
+  "live_verified": {
+    "agent_registered": false,
+    "acp": false,
+    "discoverable": false,
+    "primary_workflow_in_asi": false,
+    "real_tools": false,
+    "repository_public": false,
+    "multi_agent": false,
+    "cards": false,
+    "recovery": false,
+    "payment_protocol": false
+  }
+}
